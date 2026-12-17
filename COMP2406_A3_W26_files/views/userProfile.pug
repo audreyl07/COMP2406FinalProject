@@ -1,0 +1,92 @@
+extends layout
+
+block content
+    h1 Profile
+    //user-page 
+    if user
+        .profile-panel
+            if editable
+                form#profileForm
+                    label(for="username") Username
+                    input#username(type="text", name="username", value=user.username, required)
+
+                    label(for="password") Password
+                    input#password(type="password", name="password", value=user.password, required)
+
+                    label(for="confirmPassword") Confirm Password
+                    input#confirmPassword(type="password", name="confirmPassword", value=user.password, required)
+
+                    label(for="privacy")
+                        input#privacy(type="checkbox", name="privacy", checked=user.privacy)
+                        | Private account
+
+                    button(type="button", id="saveChanges") Save Changes
+            else
+                p Username: #{user.username}
+                p Privacy: #{user.privacy ? "on" : "off"}
+
+        h2 Order History
+        if orders && orders.length
+            table
+                thead
+                    tr
+                        th Order ID
+                        th Fees
+                        th Subtotal
+                        th Tax
+                        th Total
+                        th Movies
+                tbody
+                    each order in orders
+                        tr
+                            td= order._id.toString()
+                            td
+                                ul
+                                    each fee, service in order.fees
+                                        li #{service}: #{fee}
+                            td= order.subtotal
+                            td= order.tax
+                            td= order.total
+                            td
+                                each movieGroup, service in order.movies
+                                    p #{service}
+                                    ul
+                                        each movie in movieGroup
+                                            li #{movie.id} - #{movie.title} (#{movie.year})
+        else
+            p No orders found.
+    //saves changes to user profile
+    script.
+        const saveBtn = document.getElementById("saveChanges");
+        if (saveBtn) {
+            saveBtn.addEventListener("click", async () => {
+                const username = document.getElementById("username").value.trim();
+                const password = document.getElementById("password").value.trim();
+                const confirmPassword = document.getElementById("confirmPassword").value.trim();
+                const privacy = document.getElementById("privacy").checked;
+                if (!username || !password || !confirmPassword) {
+                    alert("All fields must be filled in.");
+                    return;
+                }
+                if (password !== confirmPassword) {
+                    alert("Password and confirm password do not match.");
+                    return;
+                }
+                try {
+                    const response = await fetch(window.location.pathname, {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Accept": "application/json"
+                        }, body: JSON.stringify({ username, password, privacy })
+                    });
+                    const data = await response.json().catch(() => ({}));
+                    if (!response.ok) {
+                        alert(data.message || "Could not save changes.");
+                        return;
+                    }
+                    alert(data.message || "Changes saved successfully.");
+                    window.location.reload();
+                } catch (err) {alert("Could not save changes.");}
+            });
+        }

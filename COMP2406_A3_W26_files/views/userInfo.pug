@@ -1,0 +1,39 @@
+extends layout
+
+block content
+    main.user-page
+        if error
+            p.error-message= error
+        //display user details 
+        .auth-card
+            h1 User Details
+            if user
+                .user-summary
+                    p
+                        strong Username:
+                        |  #{user.username}
+                    p
+                        strong User ID:
+                        |  #{user._id}
+                    p
+                        strong Privacy:
+                        |  #{user.privacy ? "Private" : "Public"}
+                    p
+                        strong Admin:
+                        |  #{user.admin ? "Yes" : "No"}
+                //edit user details form
+                h2 Edit User
+                form#userEditForm(method="POST" action=`/users/${user._id}?_method=PUT`)
+                    .form-row
+                        label(for="username") Username
+                        input#username(type="text" name="username" value=user.username required)
+                    .form-row
+                        label(for="password") Password
+                        input#password(type="password" name="password" value="")
+                    .form-row
+                        label
+                            input#privacy(type="checkbox" name="privacy" checked=user.privacy)
+                            |  Private account
+                    button(type="submit") Save Changes
+            else
+                p No user selected.

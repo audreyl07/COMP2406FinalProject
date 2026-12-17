@@ -1,0 +1,62 @@
+header.site-header
+    div.header-container
+        h1.logo-title
+            img.logo-icon(src="/images/movielogo.svg" alt="Weekend Movie Planner Logo")
+            | Weekend Movie Planner
+        // main navigation
+        nav.main-nav.nav-bubble
+            ul
+                li
+                    a.nav-link(
+                        href="/"
+                        data-page="home"
+                        class=currentPage === "home" ? "active" : ""
+                    ) Home
+                if !currentUser
+                    li
+                        a.nav-link(
+                            href="/login"
+                            data-page="login"
+                            class=currentPage === "login" ? "active" : ""
+                        ) Login
+                else
+                    li
+                        a.nav-link(
+                            href="/orderForm"
+                            data-page="orderForm"
+                            class=currentPage === "orderForm" ? "active" : ""
+                        ) Order Form
+                    li
+                        a.nav-link(
+                            href="/stats"
+                            data-page="stats"
+                            class=currentPage === "stats" ? "active" : ""
+                        ) Statistics
+                    if currentUser.admin
+                        li
+                            a.nav-link(
+                                href="/services"
+                                data-page="admin"
+                                class=currentPage === "admin" ? "active" : ""
+                            ) Services
+                        li
+                            a.nav-link(
+                                href="/users"
+                                data-page="users"
+                                class=currentPage === "users" ? "active" : ""
+                            ) Users
+                    li
+                        a.nav-link(
+                            href=`/users/${currentUser.userId}`
+                            data-page="profile"
+                            class=currentPage === "profile" ? "active" : ""
+                        ) Profile
+                    li
+                        a.nav-link(href="/logout") Logout
+        // admin services 
+        if currentUser && currentUser.admin && servicesNav && servicesNav.length
+            nav.services-nav.nav-bubble
+                ul
+                    each s in servicesNav
+                        li
+                            a.nav-link(href=`/services/${s.id}`)= s.name

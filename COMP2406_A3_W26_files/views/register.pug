@@ -1,0 +1,28 @@
+extends layout
+
+block content
+    main.login-page
+        section.home-hero
+            .hero-text
+                h2 Create Account
+                p Register to start planning your weekend movie night.
+                //auth-card
+                form.auth-card(action="/register" method="POST")
+                    .form-group
+                        label(for="username") Username
+                        input#username(type="text" name="username" required)
+                    .form-group
+                        label(for="password") Password
+                        input#password(type="password" name="password" required)
+                    .form-group
+                        label(for="privacy")
+                            input#privacy(type="checkbox" name="privacy")
+                            |  Keep my stats private
+                    if error
+                        p.status-message.error= error
+                    button.btn-primary(type="submit") Register
+                    p.auth-links
+                        | Already have an account?
+                        a(href="/login") Login
+            .hero-image
+                img.banner(src="/images/moviebanner.svg" alt="Movie night banner")

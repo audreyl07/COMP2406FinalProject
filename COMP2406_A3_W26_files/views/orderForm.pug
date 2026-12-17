@@ -1,0 +1,44 @@
+extends layout
+block content
+    main
+        if submitted
+            p.order-success Order placed successfully.
+        // dropdown menu
+        .service-selector
+            label(for="serviceSelect") Browse Movies From Streaming Service:
+            select#serviceSelect
+                option(value="") -- Select a Service --
+                each service in services
+                    - const sid = service.id || service._id
+                    option(
+                        value=sid
+                        data-fee=service.serviceFee
+                        data-min=service.minimumOrder
+                    )= service.name
+        // displays name, minimum order, and service fee for the selected service
+        .service-info
+            h2#serviceName
+            p#minOrder
+            p#serviceFee
+        // genres across top
+        nav.genres-top
+            ul#genreList
+        // movies and order columns
+        .columns
+            section#moviesColumn.movies-column
+                h3#movie-list Movies
+                #moviesContainer
+            aside.order-column
+                h3 Current Order
+                ul#orderList
+                .order-totals
+                    p#total-fees Service Fee: $0.00
+                    p#subtotal Subtotal: $0.00
+                    p#tax Tax (13%): $0.00
+                    p#total Total: $0.00
+                    p#minOrderMsg
+                    button#submitOrder.hidden(type="button") Place Order
+    script.
+        const servicesData = !{JSON.stringify(services)};
+    script(src="/data.js")
+    script(src="/interact.js")

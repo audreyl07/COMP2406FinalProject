@@ -1,0 +1,21 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        title Movie Weekend Planner
+        link(rel="stylesheet" href="/styles.css")
+    body
+        include partials/header
+        main
+            section.home-hero
+                //welcome text
+                div.hero-text
+                    h1 Home
+                    if currentUser
+                        p Welcome #{currentUser.username}
+                    else
+                        p Welcome
+                    p Choose your streaming service, browse movies, and build the perfect movie night!
+                //decorative banner image
+                div.hero-image
+                    img.banner(src="/images/moviebanner.svg" alt="Movie Banner")

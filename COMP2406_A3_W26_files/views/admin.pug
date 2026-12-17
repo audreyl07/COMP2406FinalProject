@@ -1,0 +1,35 @@
+extends layout
+
+block content
+    main.admin-page
+        .home-hero
+            .hero-text
+                h1 Admin Panel
+                p Manage streaming services and access site data.
+
+            .hero-image
+                img.banner(src="/images/admin.svg" alt="Admin")
+
+        .auth-card
+            h2 Add Streaming Service
+            form#addServiceForm
+                .form-row
+                    label(for="serviceName") Service Name
+                    input#serviceName(type="text" name="serviceName" placeholder="Enter service name" autocomplete="off")
+                .button-row
+                    button#addServiceBtn(type="submit") Add Service
+                    button#removeAllBtn(type="button") Remove All Services
+            p#statusMessage
+
+        if services && services.length
+            section.admin-services
+                h2 Existing Services
+                ul.service-list
+                    each service in services
+                        li.service-item
+                            span= service.name
+                            button.remove-icon(type="button" data-id=service.id aria-label=`Remove ${service.name}`) Remove
+        else
+            p No services available.
+
+    script(src="/admin.js")

@@ -1,0 +1,24 @@
+extends layout
+
+block content
+    main.login-page
+        section.home-hero
+            .hero-text
+                h2 Welcome Back
+                p Sign in to continue planning your weekend movie night.
+                //authentication form
+                form.auth-card(action="/login" method="POST")
+                    .form-group
+                        label(for="username") Username
+                        input#username(type="text" name="username" required)
+                    .form-group
+                        label(for="password") Password
+                        input#password(type="password" name="password" required)
+                    if error
+                        p.status-message.error= error
+                    button.btn-primary(type="submit") Login
+                    p.auth-links
+                        | Don’t have an account?
+                        a(href="/register") Register
+            .hero-image
+                img.banner(src="/images/moviebanner.svg" alt="Movie night banner")

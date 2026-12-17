@@ -1,0 +1,29 @@
+extends layout
+
+block content
+    main.services-page
+        .service-selector
+            h1 Streaming Services
+            p Manage available services.
+        .service-info
+        .columns
+            section.movies-column
+                h3 Existing Services
+                if services && services.length
+                    ul#serviceList
+                        each service in services
+                            li.service-item
+                                span.service-name= service.name
+                else
+                    p No services found.
+            aside.order-column
+                h3 Admin Actions
+                form#addServiceForm
+                    .form-group
+                        label(for="serviceName") Service Name
+                        input#serviceName(type="text" name="serviceName" placeholder="Enter service name" autocomplete="off" required)
+                    button#addServiceBtn(type="submit") Add Service
+                    button#removeAllBtn(type="button") Remove All Services
+                p#statusMessage
+
+    script(src="/admin.js")

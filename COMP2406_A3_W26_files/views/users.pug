@@ -1,0 +1,27 @@
+extends layout
+
+block content
+    main(style="padding: 20px;")
+        h1 Registered Users
+        if typeof userCount !== "undefined"
+            p
+                strong Users tracked:
+                |  #{userCount}
+        if !users || users.length === 0
+            p No users found.
+        else
+            #stats-container.stats-grid
+                each user in users
+                    .stat-box
+                        h2= user.username
+                        p
+                            strong Role:
+                            |  #{user.admin ? "Admin" : "User"}
+                        if typeof user.privacy !== "undefined"
+                            p
+                                strong Privacy:
+                                |  #{user.privacy ? "Private" : "Public"}
+                        if user._id
+                            p
+                                strong ID:
+                                |  #{user._id}

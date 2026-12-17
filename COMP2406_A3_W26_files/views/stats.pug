@@ -1,0 +1,28 @@
+extends layout
+
+block content
+    main(style="padding: 20px;")
+        h1 Streaming Services Statistics
+        if typeof folderServiceCount !== "undefined"
+            p
+                strong Services tracked:
+                |  #{folderServiceCount}
+        if !stats || stats.length === 0
+            p No statistics available yet.
+        else
+            #stats-container.stats-grid
+                each stat in stats
+                    .stat-box
+                        h2= stat.service
+                        p
+                            strong Total Movies Ordered:
+                            |  #{stat.totalMovies}
+                        p
+                            strong Total Revenue:
+                            |  $#{Number(stat.totalRevenue || 0).toFixed(2)}
+                        p
+                            strong Average Order Cost:
+                            |  $#{Number(stat.avgOrder || 0).toFixed(2)}
+                        p
+                            strong Most Frequent Movie:
+                            |  #{stat.mostFrequentMovie || "N/A"}
